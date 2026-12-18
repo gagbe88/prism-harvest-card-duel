@@ -137,7 +137,7 @@ body::before {
 }
 
 .stat-pill span {
-  font-size: 9px;
+  font-size: 10px;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--ink-soft);
@@ -145,7 +145,7 @@ body::before {
 }
 
 .stat-pill b {
-  font-size: 20px;
+  font-size: 22px;
   line-height: 1;
 }
 
@@ -262,7 +262,7 @@ body::before {
 }
 
 .hw-label {
-  font-size: 8.5px;
+  font-size: 9.5px;
   text-transform: uppercase;
   letter-spacing: 0.08em;
   font-weight: 900;
@@ -270,7 +270,7 @@ body::before {
 }
 
 .hw-number {
-  font-size: 26px;
+  font-size: 31px;
   line-height: 1;
   color: var(--coral-deep);
 }
@@ -326,7 +326,7 @@ body::before {
 }
 
 .block-label {
-  font-size: 8.5px;
+  font-size: 9.5px;
   font-weight: 900;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -433,27 +433,46 @@ body::before {
 
 .counter-panel {
   border-color: #f0c887;
+  justify-content: space-between;
 }
 
 .season-panel {
   border-color: #9cc4ee;
+  justify-content: space-between;
 }
 
-.wheel-legend {
+.counter-panel svg {
+  max-width: 100%;
+}
+
+.counter-chain {
   margin: 0;
-  padding: 0;
-  list-style: none;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 1px 6px;
-  font-size: 8px;
-  font-weight: 800;
-  color: var(--ink-soft);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
   width: 100%;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.chain-suit {
+  width: 20px;
+  height: 20px;
+  flex: 0 0 auto;
+}
+
+.chain-suit svg {
+  width: 100%;
+  height: 100%;
+  display: block;
 }
 
 .wheel-foot {
-  font-size: 7.5px;
+  font-size: 10px;
   font-weight: 800;
   color: #a96200;
   text-align: center;
@@ -658,7 +677,7 @@ body::before {
 }
 
 .combo-kicker {
-  font-size: 8.5px;
+  font-size: 9px;
   font-weight: 900;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -666,13 +685,13 @@ body::before {
 }
 
 .combo-banner b {
-  font-size: 14px;
+  font-size: 16px;
   color: #4a2200;
   letter-spacing: 0.02em;
 }
 
 .combo-bonus {
-  font-size: 9.5px;
+  font-size: 11px;
   font-weight: 800;
   color: #7a3d00;
   background: #fff3cd;
@@ -811,8 +830,8 @@ body::before {
 
 .hint-line {
   margin: 0;
-  font-size: 10px;
-  line-height: 1.28;
+  font-size: 12px;
+  line-height: 1.3;
   font-weight: 700;
   color: #6b3a00;
 }
@@ -824,8 +843,8 @@ body::before {
 
 .tutorial {
   margin: 0;
-  font-size: 8.5px;
-  line-height: 1.2;
+  font-size: 9.5px;
+  line-height: 1.25;
   color: #7a5a2a;
   font-weight: 700;
   border-top: 1px dashed #e8cfa6;
@@ -848,6 +867,17 @@ body::before {
   cursor: pointer;
   overflow: hidden;
   transition: transform 0.14s ease, box-shadow 0.14s ease;
+}
+
+.card::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 11px;
+  background: var(--suit);
+  z-index: 1;
 }
 
 .card:hover {
@@ -908,7 +938,7 @@ body::before {
 
 .card-cost b,
 .card-power b {
-  font-size: 19px;
+  font-size: 21px;
   line-height: 1;
 }
 
@@ -940,66 +970,27 @@ body::before {
   position: absolute;
   left: 7px;
   right: 7px;
-  top: 33px;
-  height: 46%;
+  top: 34px;
+  height: 45%;
   display: grid;
   place-items: center;
-  overflow: hidden;
-  background: linear-gradient(155deg, var(--suit-pale) 0%, #fffdf6 48%, var(--suit-pale) 100%);
+  background: #fffdf8;
   border-radius: 9px;
   border: 1.5px solid rgba(255, 255, 255, 0.95);
-  box-shadow: inset 0 0 0 1.5px rgba(0, 0, 0, 0.06);
 }
 
-.card-art-wash,
-.card-art-motif,
-.card-art-mark {
-  position: absolute;
-  inset: 0;
-}
-
-.card-art::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: var(--suit);
-  opacity: 0.2;
-}
-
-.card-art-wash {
-  opacity: 1;
-}
-
-.card-art-motif {
-  display: grid;
-  place-items: center;
-  padding: 2px;
-}
-
-.card-art-motif svg {
+.card-art svg {
   width: 100%;
   height: 100%;
-}
-
-.card-art-mark {
-  inset: auto 2px 1px auto;
-  width: 15px;
-  height: 15px;
-  opacity: 0.32;
-}
-
-.card-art-wash svg,
-.card-art-mark svg {
-  width: 100%;
-  height: 100%;
+  display: block;
 }
 
 .card-name {
   position: absolute;
   left: 5px;
   right: 5px;
-  bottom: 27px;
-  font-size: 11px;
+  bottom: 28px;
+  font-size: 12px;
   line-height: 1.05;
   font-weight: 900;
   text-align: center;
@@ -1011,8 +1002,8 @@ body::before {
   position: absolute;
   left: 4px;
   right: 4px;
-  bottom: 13px;
-  font-size: 7.6px;
+  bottom: 12px;
+  font-size: 8.4px;
   line-height: 1.05;
   font-weight: 800;
   text-align: center;
@@ -1204,8 +1195,8 @@ body::before {
 }
 
 .card-hero {
-  width: 128px;
-  height: 178px;
+  width: 110px;
+  height: 164px;
   cursor: default;
 }
 
@@ -1215,7 +1206,8 @@ body::before {
   cursor: default;
 }
 
-.screen-defeat .card-final {
+.screen-defeat .card-final,
+.screen-defeat .lane-empty {
   width: 104px;
   height: 134px;
 }
@@ -1566,8 +1558,8 @@ body::before {
 
 .hero-card-stack {
   position: relative;
-  width: 400px;
-  height: 186px;
+  width: 446px;
+  height: 180px;
 }
 
 .hero-card {
@@ -1576,24 +1568,26 @@ body::before {
 }
 
 .hero-0 {
-  left: 12px;
-  transform: rotate(-8deg);
+  left: 0;
+  transform: rotate(-7deg);
 }
 
 .hero-1 {
-  left: 100px;
+  left: 112px;
   transform: rotate(-2deg) translateY(-4px);
   z-index: 2;
 }
 
 .hero-2 {
-  left: 188px;
-  transform: rotate(5deg);
+  left: 224px;
+  transform: rotate(3deg);
+  z-index: 3;
 }
 
 .hero-3 {
-  left: 272px;
-  transform: rotate(11deg) translateY(-2px);
+  left: 336px;
+  transform: rotate(7deg) translateY(-2px);
+  z-index: 4;
 }
 
 .run-charms {
@@ -1715,10 +1709,18 @@ body::before {
   color: #8a6a36;
 }
 
+.season-panel-title,
+.rival-panel-title {
+  display: flex;
+  flex-direction: column;
+}
+
 .season-map {
   display: grid;
   grid-template-columns: repeat(5, 1fr);
   gap: 6px;
+  flex: 1 1 auto;
+  align-items: start;
 }
 
 .season-node {
@@ -1746,7 +1748,7 @@ body::before {
 }
 
 .season-index {
-  font-size: 7.5px;
+  font-size: 8.4px;
   font-weight: 900;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -1754,12 +1756,12 @@ body::before {
 }
 
 .season-node b {
-  font-size: 11px;
+  font-size: 12.5px;
   line-height: 1.05;
 }
 
 .season-node em {
-  font-size: 8px;
+  font-size: 9px;
   font-style: normal;
   font-weight: 800;
   color: #7a5a2a;
@@ -1794,8 +1796,9 @@ body::before {
 .season-rival i {
   display: block;
   width: 100%;
-  max-width: 56px;
-  height: 50px;
+  max-width: 62px;
+  height: 96px;
+  flex: 0 0 auto;
   border-radius: 6px;
   overflow: hidden;
   border: 1.5px solid #e8cfa6;
@@ -1864,15 +1867,15 @@ body::before {
 
 .season-blurb {
   margin: 2px 0 0;
-  font-size: 7.4px;
-  line-height: 1.15;
+  font-size: 9.4px;
+  line-height: 1.2;
   color: #7a5a2a;
   font-weight: 700;
 }
 
 .season-state {
   margin-top: auto;
-  font-size: 7.5px;
+  font-size: 9px;
   font-weight: 900;
   text-transform: uppercase;
   letter-spacing: 0.08em;
@@ -1883,6 +1886,8 @@ body::before {
   display: grid;
   grid-template-columns: repeat(6, 1fr);
   gap: 5px;
+  flex: 1 1 auto;
+  align-items: start;
 }
 
 .rival-tile {
@@ -1911,8 +1916,10 @@ body::before {
 }
 
 .rival-tile-art {
-  width: 80px;
-  height: 94px;
+  width: 100%;
+  max-width: 84px;
+  height: 118px;
+  flex: 0 0 auto;
   border-radius: 7px;
   overflow: hidden;
   border: 1.5px solid #e8cfa6;
@@ -1924,18 +1931,18 @@ body::before {
 }
 
 .rival-tile b {
-  font-size: 9.5px;
+  font-size: 11px;
   line-height: 1.05;
 }
 
 .rival-tile span {
-  font-size: 6.6px;
+  font-size: 8.2px;
   color: #7a5a2a;
   line-height: 1.05;
 }
 
 .rival-tile em {
-  font-size: 7px;
+  font-size: 8.6px;
   font-style: normal;
   font-weight: 900;
   color: var(--coral-deep);
@@ -1943,13 +1950,13 @@ body::before {
 
 .rival-tile p {
   margin: 0;
-  font-size: 7.2px;
-  line-height: 1.05;
+  font-size: 8.4px;
+  line-height: 1.1;
   color: #6b4a1e;
 }
 
 .rival-state {
-  font-size: 6.4px;
+  font-size: 8px;
   font-style: normal;
   font-weight: 900;
   text-transform: uppercase;
@@ -1969,23 +1976,23 @@ body::before {
 }
 
 .charm-row .charm-card {
-  height: 74px;
+  height: 78px;
   justify-content: center;
   padding: 2px 2px;
 }
 
 .charm-row .charm-glyph {
-  width: 18px;
-  height: 18px;
+  width: 20px;
+  height: 20px;
 }
 
 .charm-row .charm-card b {
-  font-size: 7.2px;
+  font-size: 8.4px;
 }
 
 .charm-row .charm-card p {
-  font-size: 6.6px;
-  line-height: 1.05;
+  font-size: 7.2px;
+  line-height: 1.08;
 }
 
 .charm-card {

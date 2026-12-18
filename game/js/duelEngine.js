@@ -242,7 +242,7 @@ export function playCard(duel, sideKey, handIndex, laneIndex, options = {}) {
     uproot(duel, sideKey, laneIndex, 'replant');
     strikeWithCard(duel, sideKey, outgoing, laneIndex, 'parting');
     if (sideKey === 'player' && duel.charmKeys.has('pruning-knife')) {
-      side.sap = Math.min(side.budget, side.sap + 1);
+      side.sap += 1;
       pushEvent(duel, { type: 'effect', side: 'player', effect: 'sap', laneIndex, amount: 1, card, charm: 'pruning-knife' });
     }
   }

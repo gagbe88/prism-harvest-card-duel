@@ -8,8 +8,8 @@
 
 import { CARDS, CARD_IDS, EFFECT_FAMILIES, SUITS, SUIT_ORDER } from './cards80Data.js';
 import { CHARMS, RIVAL_GROWERS, SEASONS, CAMPAIGN_ORDER, DIFFICULTIES, nextRivalOf, rivalById, seasonIndexOfRival } from './campaignSeasons.js';
-import { COUNTER_LINES, COUNTER_WHEEL, SEASON_WHEEL } from './comboAndCounterWheel.js';
-import { charmGlyph, counterWheelSvg, effectMotif, leafSprig, rivalPortrait, seasonWheelSvg, suitBackdrop, suitGlyph } from './cardArtwork.js';
+import { COUNTER_WHEEL, SEASON_WHEEL } from './comboAndCounterWheel.js';
+import { charmGlyph, counterWheelSvg, effectMotif, leafSprig, rivalPortrait, seasonWheelSvg, suitGlyph } from './cardArtwork.js';
 import { strikePowerOf } from './duelEngine.js';
 
 const esc = (text) =>
@@ -44,11 +44,7 @@ export function renderCardFace(card, options = {}) {
     <span class="card-cost"><b>${card.cost}</b><i>sap</i></span>
     <span class="card-power"><b>${power}</b><i>pow</i></span>
     <span class="card-suit" aria-label="${suit.name} ${suit.shape}">${suitGlyph(card.suit)}</span>
-    <span class="card-art">
-      <span class="card-art-wash">${suitBackdrop(card.suit)}</span>
-      <span class="card-art-motif">${effectMotif(card.effect, card.suit)}</span>
-      <span class="card-art-mark">${suitGlyph(card.suit)}</span>
-    </span>
+    <span class="card-art">${effectMotif(card.effect, card.suit)}</span>
     <span class="card-name">${esc(card.name)}</span>
     <span class="card-effect">${esc(card.effectText)}</span>
     <span class="card-grit" title="grit shield">${grit}</span>
@@ -178,6 +174,13 @@ function renderLane(state, laneIndex) {
   </div>`;
 }
 
+/** The four suits in the order the wheel beats them, sun first, so the chain reads as the rule. */
+function counterChain() {
+  const chain = ['sun'];
+  while (chain.length < 4) chain.push(COUNTER_WHEEL[chain[chain.length - 1]]);
+  return chain;
+}
+
 function renderTableBand(state) {
   const duel = state.duel;
   const wheel = duel.wheel;
@@ -186,10 +189,10 @@ function renderTableBand(state) {
     <aside class="wheel-panel counter-panel">
       <span class="block-label">Counter wheel</span>
       ${counterWheelSvg(dominant)}
-      <ul class="wheel-legend">
-        ${COUNTER_LINES.map((line) => `<li>${line}</li>`).join('')}
-      </ul>
-      <span class="wheel-foot">+2 power into the suit it beats</span>
+      <p class="counter-chain">
+        ${counterChain().map((suitKey) => `<span class="chain-suit suit-${suitKey}">${suitGlyph(suitKey)}</span>`).join('<i>beats</i>')}
+      </p>
+      <span class="wheel-foot">plus 2 power into the suit it beats</span>
     </aside>
     <div class="lanes">${[0, 1, 2].map((lane) => renderLane(state, lane)).join('')}</div>
     <aside class="wheel-panel season-panel">

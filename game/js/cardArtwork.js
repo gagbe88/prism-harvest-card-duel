@@ -133,57 +133,6 @@ export function effectMotif(effectKey, suitKey) {
   }
 }
 
-/** Layered suit shapes behind a card's motif: sun rays, rain drops and ripples, petals, root branches. */
-export function suitBackdrop(suitKey) {
-  const suit = SUITS[suitKey];
-  const ink = suit.deep;
-  const tint = suit.color;
-  switch (suit.shape) {
-    case 'circle': {
-      let rays = '';
-      for (let i = 0; i < 12; i += 1) {
-        const angle = (i * Math.PI) / 6;
-        rays += `<line x1="${(60 + Math.cos(angle) * 26).toFixed(1)}" y1="${(39 + Math.sin(angle) * 20).toFixed(1)}" x2="${(60 + Math.cos(angle) * 58).toFixed(1)}" y2="${(39 + Math.sin(angle) * 46).toFixed(1)}" stroke="${ink}" stroke-width="7" stroke-linecap="round" opacity="0.16"/>`;
-      }
-      return svg(
-        '0 0 120 78',
-        `${rays}<circle cx="60" cy="39" r="24" fill="${tint}" opacity="0.22"/><circle cx="60" cy="39" r="15" fill="${tint}" opacity="0.25"/>
-         <circle cx="22" cy="18" r="5" fill="${tint}" opacity="0.5"/><circle cx="100" cy="58" r="6" fill="${tint}" opacity="0.45"/>`,
-      );
-    }
-    case 'drop':
-      return svg(
-        '0 0 120 78',
-        `<path d="M14 12 h92" stroke="${ink}" stroke-width="3" stroke-linecap="round" opacity="0.2"/>
-         <path d="M22 18 c0 0 6 9 6 13 a6 6 0 0 1 -12 0 c0 -4 6 -13 6 -13 Z" fill="${tint}" opacity="0.4"/>
-         <path d="M54 10 c0 0 7 10 7 15 a7 7 0 0 1 -14 0 c0 -5 7 -15 7 -15 Z" fill="${ink}" opacity="0.22"/>
-         <path d="M92 16 c0 0 8 12 8 18 a8 8 0 0 1 -16 0 c0 -6 8 -18 8 -18 Z" fill="${tint}" opacity="0.35"/>
-         <ellipse cx="34" cy="62" rx="26" ry="6" fill="none" stroke="${ink}" stroke-width="2.6" opacity="0.3"/>
-         <ellipse cx="34" cy="62" rx="14" ry="3.2" fill="none" stroke="${ink}" stroke-width="2.4" opacity="0.28"/>
-         <ellipse cx="92" cy="64" rx="22" ry="5" fill="none" stroke="${ink}" stroke-width="2.6" opacity="0.26"/>`,
-      );
-    case 'flower': {
-      let petals = '';
-      for (let i = 0; i < 6; i += 1) {
-        const angle = (i * Math.PI) / 3;
-        const x = 60 + Math.cos(angle) * 30;
-        const y = 39 + Math.sin(angle) * 24;
-        petals += `<ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="19" ry="13" fill="${tint}" opacity="0.2" transform="rotate(${((angle * 180) / Math.PI).toFixed(1)} ${x.toFixed(1)} ${y.toFixed(1)})"/>`;
-      }
-      return svg('0 0 120 78', `${petals}<circle cx="60" cy="39" r="13" fill="${ink}" opacity="0.16"/>
-         <circle cx="18" cy="60" r="5" fill="${tint}" opacity="0.45"/><circle cx="104" cy="20" r="6" fill="${tint}" opacity="0.4"/>`);
-    }
-    default:
-      return svg(
-        '0 0 120 78',
-        `<path d="M60 78 V30 M60 54 c-14 0 -22 -6 -26 -16 M60 44 c14 0 22 -6 26 -16 M60 62 c-10 0 -16 -4 -20 -11" fill="none" stroke="${ink}" stroke-width="4" stroke-linecap="round" opacity="0.22"/>
-         <path d="M60 12 L74 26 L60 40 L46 26 Z" fill="${tint}" opacity="0.3"/>
-         <path d="M22 66 L32 56 L42 66 L32 76 Z" fill="${ink}" opacity="0.18"/>
-         <path d="M78 66 L88 56 L98 66 L88 76 Z" fill="${tint}" opacity="0.28"/>`,
-      );
-  }
-}
-
 /** A rival grower, drawn from their own colours: hat, hair, face, collar, and a small habit mark. */
 export function rivalPortrait(rival, options = {}) {
   const p = rival.portrait;
