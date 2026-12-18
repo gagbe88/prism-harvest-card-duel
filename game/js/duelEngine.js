@@ -6,7 +6,7 @@
 // lane is empty, and damage past a card's grit spills into the heartwood. Shields on the
 // heartwood soak the spill. Every rule here is mirrored on the table by the renderer.
 
-import { deckFromRecipe, gritOf, PLAYER_DECK_RECIPE, SUITS } from './cards64Data.js';
+import { deckFromRecipe, gritOf, PLAYER_DECK_RECIPE, SUITS } from './cards80Data.js';
 import { createSeededRandom, shuffled } from './seededRandom.js';
 import {
   comboBonuses,
@@ -136,6 +136,10 @@ export function startRound(duel, options = {}) {
   duel.player.nextSapPenalty = 0;
   duel.rival.nextSapPenalty = 0;
   duel.player.firstPlayFree = duel.charmKeys.has('kindling');
+  if (duel.charmKeys.has('orchard-wall')) {
+    duel.player.shield += 2;
+    pushEvent(duel, { type: 'effect', side: 'player', effect: 'shield', laneIndex: null, amount: 2, card: null, charm: 'orchard-wall' });
+  }
 
   refillHand(duel, 'player');
   refillHand(duel, 'rival');
@@ -237,6 +241,10 @@ export function playCard(duel, sideKey, handIndex, laneIndex, options = {}) {
   if (outgoing !== null) {
     uproot(duel, sideKey, laneIndex, 'replant');
     strikeWithCard(duel, sideKey, outgoing, laneIndex, 'parting');
+    if (sideKey === 'player' && duel.charmKeys.has('pruning-knife')) {
+      side.sap = Math.min(side.budget, side.sap + 1);
+      pushEvent(duel, { type: 'effect', side: 'player', effect: 'sap', laneIndex, amount: 1, card, charm: 'pruning-knife' });
+    }
   }
 
   const planted = instantiateCard(card);
@@ -403,7 +411,10 @@ export function strikePowerOf(duel, sideKey, laneIndex, bonuses = null) {
   if (opposite !== null && countersSuit(card.suit, opposite.suit)) {
     power += COUNTER_BONUS + (sideKey === 'player' && duel.charmKeys.has('prism-lens') ? 1 : 0);
   }
-  if (card.echoAmount > 0) power += card.echoAmount * echoMateCount(side, card);
+  if (card.echoAmount > 0) {
+    const echoStep = card.echoAmount + (sideKey === 'player' && duel.charmKeys.has('echo-horn') ? 1 : 0);
+    power += echoStep * echoMateCount(side, card);
+  }
   return power;
 }
 
@@ -430,7 +441,8 @@ export function strikeWithCard(duel, sideKey, card, laneIndex, kind) {
   const target = other.lanes[laneIndex];
   pushEvent(duel, { type: 'strike', side: sideKey, laneIndex, card, power, kind, targetUid: target?.uid ?? null });
   if (target !== null) {
-    target.grit -= power;
+    const thorns = sideKey === 'player' && duel.charmKeys.has('thorn-hedge') ? 1 : 0;
+    target.grit -= power + thorns;
     pushEvent(duel, { type: 'hit', side: otherKey, laneIndex, card: target, amount: power, fromSuit: card.suit });
     if (target.grit <= 0) {
       const spill = -target.grit;

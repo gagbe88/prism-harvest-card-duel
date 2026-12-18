@@ -6,7 +6,7 @@
 // from the Showcase button and from the hash routes (#shot=cover, #shot=title, #shot=victory,
 // #shot=defeat) so a screenshot is never a mock up.
 
-import { cardById, CARDS, PLAYER_DECK_RECIPE } from './cards64Data.js';
+import { cardById, CARDS, PLAYER_DECK_RECIPE } from './cards80Data.js';
 import { createSeededRandom, hashSeed } from './seededRandom.js';
 import { createDuel, endPlayerTurn, instantiateCard, playCard, strikePowerOf, takeEvents } from './duelEngine.js';
 import { comboBannerLine, detectCombos, seasonWheelFor } from './comboAndCounterWheel.js';
@@ -66,7 +66,7 @@ export function buildCoverState(seed = 20261218) {
   plantCardById(duel, 'rival', 1, 'root-15', { power: 8, grit: 8 });
   plantCardById(duel, 'rival', 2, 'sun-15', { power: 8, grit: 8 });
 
-  setHand(duel, 'player', ['sun-09', 'rain-11', 'bloom-06', 'root-08', 'sun-15']);
+  setHand(duel, 'player', ['sun-09', 'rain-11', 'bloom-06', 'root-08', 'rain-17']);
   setHand(duel, 'rival', ['root-10', 'rain-07', 'root-14', 'rain-09', 'root-11']);
 
   duel.plays = [
@@ -150,7 +150,7 @@ export function buildVictoryState(seed = 20261218) {
   const rival = rivalById('sable');
   const charms = ['sun-dial', 'combo-fan'];
   let best = null;
-  for (let attempt = 0; attempt < 60; attempt += 1) {
+  for (let attempt = 0; attempt < 240; attempt += 1) {
     const duel = createDuel({
       seed: seed + attempt * 3,
       rival,
@@ -162,9 +162,9 @@ export function buildVictoryState(seed = 20261218) {
     if (duel.winner !== 'player') continue;
     const playerCards = duel.player.lanes.filter(Boolean).length;
     const rivalCards = duel.rival.lanes.filter(Boolean).length;
-    const value = playerCards * 100 + rivalCards * 40 + duel.stats.rounds * 12 + duel.stats.combosMade * 30;
+    const value = playerCards * 100 + rivalCards * 100 + duel.stats.rounds * 10 + duel.stats.combosMade * 20;
     if (best === null || value > best.value) best = { duel, value };
-    if (playerCards >= 3 && rivalCards >= 1 && duel.stats.rounds >= 5 && duel.stats.combosMade >= 1) break;
+    if (playerCards >= 3 && rivalCards >= 3 && duel.stats.combosMade >= 1) break;
   }
   const duel = best?.duel ?? playDuelToEnd(createDuel({ seed, rival, difficulty: 'grower', charms, wheelStart: 1 }), { style: 'hint' });
   const campaign = createCampaign(seed, 'grower');

@@ -1,4 +1,4 @@
-// The campaign: six rival growers, five seasons, twelve draft charms.
+// The campaign: six rival growers, five seasons, sixteen draft charms.
 //
 // A run walks the season map in order. Each duel is one rival; a win drafts one charm from
 // three, and the charm stays with the run. Rival heartwood climbs, their decks change, and
@@ -18,6 +18,7 @@ export const RIVAL_GROWERS = [
       ['bloom', 0], ['bloom', 1], ['bloom', 5], ['bloom', 8], ['bloom', 13],
       ['sun', 3], ['bloom', 3], ['sun', 6], ['bloom', 6], ['sun', 10],
       ['bloom', 10], ['sun', 14], ['bloom', 11], ['bloom', 12],
+      ['sun', 16], ['bloom', 17],
     ],
     portrait: { skin: '#F3C9A4', hair: '#7A4A1F', hat: '#F2A31C', shirt: '#EE5C90', accent: '#FFF3D0' },
   },
@@ -34,6 +35,7 @@ export const RIVAL_GROWERS = [
       ['root', 0], ['root', 3], ['root', 5], ['root', 7], ['root', 12],
       ['rain', 0], ['root', 1], ['rain', 9], ['root', 9], ['rain', 10],
       ['root', 10], ['rain', 14], ['root', 11], ['root', 13],
+      ['rain', 16], ['root', 17],
     ],
     portrait: { skin: '#D8A47A', hair: '#22303C', hat: '#2C7FD6', shirt: '#2E9B57', accent: '#D9ECFF' },
   },
@@ -50,6 +52,7 @@ export const RIVAL_GROWERS = [
       ['root', 1], ['root', 4], ['root', 5], ['root', 11], ['root', 12],
       ['bloom', 0], ['root', 0], ['bloom', 8], ['root', 8], ['bloom', 13],
       ['root', 13], ['bloom', 14], ['root', 14], ['bloom', 10],
+      ['bloom', 17], ['root', 18],
     ],
     portrait: { skin: '#B97C55', hair: '#2B1B14', hat: '#EE5C90', shirt: '#F2A31C', accent: '#FFE1EC' },
   },
@@ -66,6 +69,7 @@ export const RIVAL_GROWERS = [
       ['rain', 6], ['rain', 9], ['rain', 12], ['rain', 15], ['rain', 10],
       ['root', 0], ['rain', 0], ['root', 3], ['rain', 3], ['root', 14],
       ['rain', 14], ['root', 13], ['rain', 13], ['rain', 8],
+      ['root', 16], ['rain', 18],
     ],
     portrait: { skin: '#E7C3A6', hair: '#C9D6DE', hat: '#2E9B57', shirt: '#2C7FD6', accent: '#E4F3EC' },
   },
@@ -82,6 +86,7 @@ export const RIVAL_GROWERS = [
       ['rain', 9], ['rain', 14], ['rain', 10], ['rain', 13], ['rain', 15],
       ['sun', 0], ['rain', 0], ['sun', 3], ['rain', 3], ['sun', 8],
       ['rain', 8], ['sun', 6], ['rain', 6], ['rain', 12],
+      ['sun', 18], ['rain', 19],
     ],
     portrait: { skin: '#F0C7A0', hair: '#8A3B12', hat: '#FFB020', shirt: '#EE5C90', accent: '#FFF0C7' },
   },
@@ -99,6 +104,7 @@ export const RIVAL_GROWERS = [
       ['sun', 11], ['rain', 11], ['bloom', 11], ['root', 11],
       ['sun', 9], ['rain', 9], ['bloom', 9], ['root', 9],
       ['sun', 7], ['rain', 7], ['bloom', 7], ['root', 7],
+      ['sun', 19], ['rain', 19], ['bloom', 19], ['root', 19],
     ],
     portrait: { skin: '#8C5A3C', hair: '#1B1B1B', hat: '#7B4BD6', shirt: '#2E9B57', accent: '#EDE4FF' },
   },
@@ -125,6 +131,10 @@ export const CHARMS = [
   { id: 'kindling', name: 'Kindling', text: 'Your first card each round costs 0 sap.', tag: 'sap', colour: '#F2A31C' },
   { id: 'mending-cup', name: 'Mending Cup', text: 'Mend effects heal 2 more.', tag: 'mend', colour: '#EE5C90' },
   { id: 'prism-lens', name: 'Prism Lens', text: 'The counter wheel gives 3 power, not 2.', tag: 'wheel', colour: '#2C7FD6' },
+  { id: 'orchard-wall', name: 'Orchard Wall', text: 'Start every round with 2 heartwood shield.', tag: 'shield', colour: '#2E9B57' },
+  { id: 'echo-horn', name: 'Echo Horn', text: 'Your Echo cards count one extra suit mate.', tag: 'echo', colour: '#EE5C90' },
+  { id: 'thorn-hedge', name: 'Thorn Hedge', text: 'Your strikes take 1 more grit from the card opposite.', tag: 'grit', colour: '#7B4BD6' },
+  { id: 'pruning-knife', name: 'Pruning Knife', text: 'Replanting your own lane gives 1 sap back.', tag: 'sap', colour: '#F2A31C' },
 ];
 
 export function rivalById(id) {

@@ -6,10 +6,10 @@
 // intent, the combo banner and the hint panel. Cards are big, their cost and power badges are
 // bigger, and every suit is a colour and a shape.
 
-import { CARDS, CARD_IDS, EFFECT_FAMILIES, SUITS, SUIT_ORDER } from './cards64Data.js';
+import { CARDS, CARD_IDS, EFFECT_FAMILIES, SUITS, SUIT_ORDER } from './cards80Data.js';
 import { CHARMS, RIVAL_GROWERS, SEASONS, CAMPAIGN_ORDER, DIFFICULTIES, nextRivalOf, rivalById, seasonIndexOfRival } from './campaignSeasons.js';
 import { COUNTER_LINES, COUNTER_WHEEL, SEASON_WHEEL } from './comboAndCounterWheel.js';
-import { charmGlyph, counterWheelSvg, effectMotif, leafSprig, rivalPortrait, seasonWheelSvg, suitGlyph } from './cardArtwork.js';
+import { charmGlyph, counterWheelSvg, effectMotif, leafSprig, rivalPortrait, seasonWheelSvg, suitBackdrop, suitGlyph } from './cardArtwork.js';
 import { strikePowerOf } from './duelEngine.js';
 
 const esc = (text) =>
@@ -44,7 +44,11 @@ export function renderCardFace(card, options = {}) {
     <span class="card-cost"><b>${card.cost}</b><i>sap</i></span>
     <span class="card-power"><b>${power}</b><i>pow</i></span>
     <span class="card-suit" aria-label="${suit.name} ${suit.shape}">${suitGlyph(card.suit)}</span>
-    <span class="card-art">${effectMotif(card.effect, card.suit)}</span>
+    <span class="card-art">
+      <span class="card-art-wash">${suitBackdrop(card.suit)}</span>
+      <span class="card-art-motif">${effectMotif(card.effect, card.suit)}</span>
+      <span class="card-art-mark">${suitGlyph(card.suit)}</span>
+    </span>
     <span class="card-name">${esc(card.name)}</span>
     <span class="card-effect">${esc(card.effectText)}</span>
     <span class="card-grit" title="grit shield">${grit}</span>
@@ -67,7 +71,7 @@ function renderTopBar(state) {
       <span class="brand-leaf">${leafSprig('#2E9B57')}</span>
       <div>
         <h1>${TITLE_TEXT}</h1>
-        <p>64 illustrated orchard cards</p>
+        <p>80 illustrated orchard cards</p>
       </div>
     </div>
     <div class="top-stats">
@@ -379,7 +383,7 @@ export function renderTitleScreen(state) {
       <div class="title-copy">
         <span class="title-kicker">A bright daylight orchard duel</span>
         <h1 class="game-title">${TITLE_TEXT}</h1>
-        <p class="title-sub">64 illustrated orchard cards, 6 rival growers, 5 season campaign, 12 draft charms, counter wheel, weather, telegraphed intents, hint search.</p>
+        <p class="title-sub">80 illustrated orchard cards, 6 rival growers, 5 season campaign, 16 draft charms, counter wheel, weather forecast, telegraphed intents, hint search.</p>
         <div class="title-actions">
           <button class="big-btn play" data-action="play">Play the harvest</button>
           <button class="big-btn" data-action="codex">Open the codex</button>
@@ -412,7 +416,7 @@ export function renderTitleScreen(state) {
       </section>
     </div>
     <section class="panel charm-panel-title">
-      <h3>12 draft charms</h3>
+      <h3>16 draft charms</h3>
       ${renderCharmRow(campaign)}
     </section>
     <section class="panel title-footer">
@@ -472,6 +476,29 @@ export function renderStatsGrid(stats) {
   </div>`;
 }
 
+/** A compact five notch season strip for the result screens, so the run's place is visible at a glance. */
+function renderSeasonStrip(campaign) {
+  if (campaign === undefined || campaign === null) return '';
+  const currentSeason = seasonIndexOfRival(campaign.currentRivalId);
+  return `<h3>Season map</h3>
+    <div class="season-strip">
+      ${SEASONS.map((season, index) => {
+        const cleared = season.rivals.every((id) => campaign.defeated.includes(id));
+        const active = index === currentSeason;
+        return `<div class="season-chip${cleared ? ' is-cleared' : ''}${active ? ' is-active' : ''}">
+          <span>Season ${index + 1}</span>
+          <b>${esc(season.name)}</b>
+          <em>${cleared ? 'cleared' : active ? 'here now' : 'ahead'}</em>
+        </div>`;
+      }).join('')}
+    </div>`;
+}
+
+/** An uprooted lane in a result board: a drawn leaf and a word, so a gap still reads as part of the table. */
+function emptyLaneTile(side) {
+  return `<div class="lane-empty lane-empty-${side}">${leafSprig(side === 'player' ? '#2E9B57' : '#C4682B')}<span>uprooted</span></div>`;
+}
+
 function renderFinalBoard(duel) {
   return `<div class="final-board">
     ${[0, 1, 2]
@@ -480,8 +507,8 @@ function renderFinalBoard(duel) {
         const playerCard = duel.player.lanes[laneIndex];
         return `<div class="final-lane">
           <span class="final-lane-label">Lane ${laneIndex + 1}</span>
-          ${rivalCard === null ? '<div class="lane-empty">cleared</div>' : renderCardFace(rivalCard, { size: 'final', asButton: false, power: strikePowerOf(duel, 'rival', laneIndex), grit: rivalCard.grit })}
-          ${playerCard === null ? '<div class="lane-empty">cleared</div>' : renderCardFace(playerCard, { size: 'final', asButton: false, power: strikePowerOf(duel, 'player', laneIndex), grit: playerCard.grit })}
+          ${rivalCard === null ? emptyLaneTile('rival') : renderCardFace(rivalCard, { size: 'final', asButton: false, power: strikePowerOf(duel, 'rival', laneIndex), grit: rivalCard.grit })}
+          ${playerCard === null ? emptyLaneTile('player') : renderCardFace(playerCard, { size: 'final', asButton: false, power: strikePowerOf(duel, 'player', laneIndex), grit: playerCard.grit })}
         </div>`;
       })
       .join('')}
@@ -552,6 +579,7 @@ export function renderVictoryScreen(state) {
           <div><span>Harvest score</span><b>${state.campaign?.score ?? 0}</b></div>
         </div>
         ${renderRivalDeckPanel(rival)}
+        ${renderSeasonStrip(state.campaign)}
         <div class="result-actions">
           <button class="big-btn play" data-action="take-charm">Draft a charm</button>
           <button class="big-btn" data-action="codex">Codex</button>
@@ -594,11 +622,12 @@ export function renderDefeatScreen(state) {
             <li>Sun beats Root, Root beats Bloom, Bloom beats Rain, Rain beats Sun.</li>
           </ul>
         </div>
+        ${renderSeasonStrip(state.campaign)}
       </div>
       <div class="result-right">
         <h3>Stats</h3>
         ${renderStatsGrid(duel.stats)}
-        <h3>Codex strip, sixteen of the 64 cards</h3>
+        <h3>Codex strip, sixteen of the 80 cards</h3>
         <div class="codex-strip">
           ${['sun-14', 'rain-14', 'bloom-14', 'root-14', 'sun-08', 'bloom-09', 'rain-10', 'root-12', 'sun-01', 'rain-04', 'bloom-06', 'root-07', 'sun-11', 'rain-13', 'bloom-16', 'root-15']
             .map((id) => renderCardFace(CARDS[id], { size: 'strip', asButton: false }))
@@ -615,6 +644,10 @@ export function renderDefeatScreen(state) {
           <div><span>Harvest score</span><b>${state.campaign?.score ?? 0}</b></div>
         </div>
         ${renderRivalDeckPanel(rival)}
+        <div class="match-notes tight">
+          <b>Match notes</b>
+          <span>Best combo: ${esc(duel.stats.bestCombo === '' ? 'none this duel' : duel.stats.bestCombo)}. ${duel.stats.rounds} rounds, ${duel.stats.cardsPlayed} cards played, seed ${duel.seed}.</span>
+        </div>
         <div class="result-actions">
           <button class="big-btn play" data-action="rematch">Rematch</button>
           <button class="big-btn" data-action="campaign">Campaign map</button>
@@ -631,8 +664,8 @@ export function renderCodexScreen(state) {
   return `<section class="screen screen-codex">
     <header class="codex-head">
       <div>
-        <h1>Codex, 64 illustrated cards</h1>
-        <p>Four suits of sixteen named cards. Cost in sap, power, grit and one effect family each.</p>
+        <h1>Codex, 80 illustrated cards</h1>
+        <p>Four suits of twenty named cards. Cost in sap, power, grit and one effect family each.</p>
       </div>
       <div class="codex-actions">
         <div class="codex-tabs">
