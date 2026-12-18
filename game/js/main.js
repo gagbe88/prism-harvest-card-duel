@@ -10,6 +10,7 @@ import {
   createDuel,
   endPlayerTurn,
   playCard,
+  sapCostOf,
   strikePowerOf,
   takeEvents,
 } from './duelEngine.js';
@@ -193,6 +194,11 @@ function plantSelected(handIndex, laneIndex) {
   const duel = app.duel;
   if (duel === null || duel.phase !== 'player' || duel.winner !== null) return;
   if (!canPlay(duel, handIndex, laneIndex)) {
+    const card = duel.player.hand[handIndex];
+    if (card !== undefined) {
+      app.tutorial = `${card.name} needs ${sapCostOf(duel, 'player', card)} sap and you have ${duel.player.sap}. End the turn with Space to grow your sap.`;
+      render();
+    }
     sound.play('ui');
     return;
   }
@@ -477,7 +483,7 @@ window.addEventListener('keydown', (event) => {
 });
 
 function fitStage() {
-  const scale = Math.min(window.innerWidth / 1300, window.innerHeight / 820, 1.35);
+  const scale = Math.min(window.innerWidth / 1280, window.innerHeight / 800, 1.35);
   document.documentElement.style.setProperty('--stage-scale', String(scale));
 }
 

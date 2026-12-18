@@ -249,6 +249,11 @@ function renderPlayerBand(state) {
         </div>
         ${heartwoodBar(side, '#2E9B57')}
         <div class="sap-row"><span class="sap-label">Sap</span>${renderSapPips(side)}<b>${side.sap}</b></div>
+        <div class="stock-row">
+          <span class="stock-chip">deck <b>${side.deck.length}</b></span>
+          <span class="stock-chip">discard <b>${side.discard.length}</b></span>
+          <span class="stock-chip">garden power <b>${side.lanes.reduce((sum, card) => sum + (card === null ? 0 : card.power), 0)}</b></span>
+        </div>
         ${renderRunCharms(duel)}
       </div>
     </div>

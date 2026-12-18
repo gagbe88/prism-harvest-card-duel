@@ -77,8 +77,8 @@ body::before {
 /* ------------------------------------------------------------------ top bar */
 
 .top-bar {
-  height: 52px;
-  flex: 0 0 52px;
+  height: 46px;
+  flex: 0 0 46px;
   display: flex;
   align-items: center;
   gap: 14px;
@@ -200,8 +200,8 @@ body::before {
 /* ------------------------------------------------------------------ rival band */
 
 .rival-band {
-  height: 140px;
-  flex: 0 0 140px;
+  height: 130px;
+  flex: 0 0 130px;
   display: grid;
   grid-template-columns: 310px 1fr 292px;
   gap: 10px;
@@ -405,11 +405,11 @@ body::before {
 }
 
 .table-band {
-  height: 380px;
+  height: 388px;
   display: grid;
-  grid-template-columns: 188px 1fr 198px;
+  grid-template-columns: 228px 1fr 238px;
   gap: 8px;
-  padding: 28px 10px 8px;
+  padding: 34px 10px 8px;
 }
 
 .wheel-panel {
@@ -536,7 +536,7 @@ body::before {
   align-items: baseline;
   font-size: 9.5px;
   font-weight: 900;
-  color: #8a6a36;
+  color: #75501c;
   text-transform: uppercase;
   letter-spacing: 0.06em;
 }
@@ -554,8 +554,8 @@ body::before {
 }
 
 .lane-slot {
-  width: 140px;
-  height: 148px;
+  width: 142px;
+  height: 150px;
   display: grid;
   place-items: center;
   border-radius: 12px;
@@ -585,17 +585,17 @@ body::before {
 }
 
 .lane-mid {
-  height: 8px;
+  height: 6px;
   display: grid;
   place-items: center;
 }
 
 .lane-vs {
-  font-size: 7.5px;
+  font-size: 9px;
   font-weight: 900;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: #b09566;
+  color: #7d5c24;
 }
 
 .phase-flag {
@@ -656,8 +656,8 @@ body::before {
 /* ------------------------------------------------------------------ player band */
 
 .player-band {
-  height: 228px;
-  flex: 0 0 228px;
+  height: 212px;
+  flex: 0 0 212px;
   display: grid;
   grid-template-columns: 278px 1fr 272px;
   gap: 10px;
@@ -744,6 +744,30 @@ body::before {
   display: flex;
   gap: 7px;
   align-items: flex-start;
+}
+
+.stock-row {
+  display: flex;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+
+.stock-chip {
+  display: inline-flex;
+  gap: 3px;
+  align-items: baseline;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: #fff6e2;
+  border: 2px solid #f0d9ab;
+  font-size: 9px;
+  font-weight: 800;
+  color: #7a4a12;
+}
+
+.stock-chip b {
+  font-size: 10.5px;
+  color: #2f6f4f;
 }
 
 .hint-panel {
@@ -925,7 +949,7 @@ body::before {
   line-height: 1.05;
   font-weight: 800;
   text-align: center;
-  color: var(--suit-deep);
+  color: #4a2400;
 }
 
 .card-grit {
@@ -996,18 +1020,18 @@ body::before {
 
 .card-hand .card-name {
   bottom: 30px;
-  font-size: 12.5px;
+  font-size: 14px;
 }
 
 .card-hand .card-effect {
-  bottom: 12px;
+  bottom: 11px;
   right: 30px;
-  font-size: 8.2px;
+  font-size: 8.8px;
 }
 
 .card-lane {
-  width: 128px;
-  height: 148px;
+  width: 126px;
+  height: 150px;
 }
 
 .card-lane .card-art {
@@ -1016,12 +1040,12 @@ body::before {
 }
 
 .card-lane .card-name {
-  font-size: 12px;
+  font-size: 13.5px;
   bottom: 30px;
 }
 
 .card-lane .card-effect {
-  font-size: 8px;
+  font-size: 8.8px;
   bottom: 12px;
   right: 30px;
 }

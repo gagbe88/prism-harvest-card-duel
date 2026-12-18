@@ -29,6 +29,8 @@ Click a card in your hand, then click a garden lane to plant it. Or press 1 to 5
   * `game/js/soundAndParticles.js` makes the WebAudio sounds and the floating labels.
   * `game/js/showcaseStates.js` builds the four screenshot frames by playing real duels with the hint search.
 
+Run `MAKEFUN_OUTPUT_DIR=out node main.ts --check` to copy the entry and print a hand-in check: the dossier size, the game file count and every screenshot's pixel size and byte size.
+
 ## Screenshots
 
 `screenshots/01-cover-duel.jpg`, `02-title-campaign.jpg`, `03-victory-draft.jpg` and `04-defeat-rematch.jpg` are real renders of this game at 1280 by 800, taken in headless Chromium from the game's own showcase states.
